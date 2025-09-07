@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import MatchCard from "./components/MatchCard";
 
 type Match = {
@@ -19,7 +19,9 @@ function App() {
   useEffect(() => {
     async function fetchMatches() {
       try {
-        const res = await fetch("https://streamed.pk/api/matches/all");
+        const res = await fetch(
+          "https://the-gol-server.vercel.app/api/matches/live"
+        );
         const data = await res.json();
         setMatches(data);
       } catch (err) {

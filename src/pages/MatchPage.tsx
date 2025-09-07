@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 interface Stream {
   id: string;
@@ -12,7 +12,6 @@ interface Stream {
 
 const MatchPage: React.FC = () => {
   const { state } = useLocation();
-  const { id } = useParams();
   const match = state?.match; // from Link
 
   const [streams, setStreams] = useState<Stream[]>([]);
@@ -27,7 +26,7 @@ const MatchPage: React.FC = () => {
 
         for (const s of match.sources) {
           const res = await fetch(
-            `https://streamed.pk/api/stream/${s.source}/${s.id}`
+            `https://the-gol-server.vercel.app/api/stream/${s.source}/${s.id}`
           );
           const data: Stream[] = await res.json();
           all = [...all, ...data];
